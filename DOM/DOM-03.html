@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM | chai aur code</title>
+</head>
+<body>
+  <ul class="language">
+    <li>JavaScript</li>
+  </ul>
+</body>
+<script>
+  function addLanguage(langName){
+    const listItem = document.createElement('li');
+    listItem.innerHTML = `${langName}`;
+    document.querySelector('.language').appendChild(listItem);
+  }
+  addLanguage("python");
+  addLanguage("Java");
+
+  function OptimisedAddition(langName){
+    const listElement = document.createElement('li');
+    listElement.appendChild(document.createTextNode(langName));
+    document.querySelector('.language').appendChild(listElement);
+  }
+  OptimisedAddition("Go-Lang")
+
+  function editLangName(langName){
+    const listElement = document.querySelector("li:nth-child(4)")
+    const newName = document.createElement('li');
+    newName.textContent = langName;
+    listElement.replaceWith(newName)
+  }
+  editLangName("Rust");
+
+  const del = document.querySelector('li:last-child')
+  del.remove();
+</script>
+
+</html>
